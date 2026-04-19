@@ -1,0 +1,84 @@
+﻿@model ModalDto
+
+<div class="modal fade" id="@Model.ModalId" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateModalLabel">@(Model.Action == "Edit" ? "Cập nhật" : "Thêm chuyền")</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form asp-controller="Line" asp-action="@Model.Action" id="@Model.Action.ToString().ToLower()LineForm">
+                    <input type="text" class="form-control" id="currentPage" name="Page" value="@(Model.Action=="Edit" ? Model.PaginationHeader.CurrentPage : Model.PaginationHeader.TotalPages)" hidden />
+                    <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()LineId" name="Id" hidden>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Tên chuyền</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()LineName" name="Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Mã chuyền</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()LineCode" name="SerialNumber">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Mô tả</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()LineDescription" name="Description">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Màu nền</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()LineBackgroundColor" name="BackgroundColor">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Màu viền</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()LineBorderColor" name="BorderColor">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="btn btn-primary" form="@Model.Action.ToString().ToLower()LineForm">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteLineModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateModalLabel">Xóa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form asp-controller="Line" asp-action="Delete" id="deleteLineForm">
+                    <input type="text" class="form-control" id="currentPage" name="Page" value="@Model.PaginationHeader.TotalPages" hidden />
+                    <input type="text" class="form-control" id="deleteLineId" name="lineId" hidden>
+                    @* <div class="form-group">
+                        <label for="exampleFormControlInput1">Tên chuyền</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()LineName" name="Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Mã chuyền</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()LineCode" name="SerialNumber">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Mô tả</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()LineDescription" name="Description">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Màu nền</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()LineBackgroundColor" name="BackgroundColor">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Màu viền</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()LineBorderColor" name="BorderColor">
+                    </div> *@
+                    <p>Bạn chắc chắn muốn xóa chuyền này?</p>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="btn btn-danger" form="deleteLineForm">Xóa</button>
+            </div>
+        </div>
+    </div>
+</div>

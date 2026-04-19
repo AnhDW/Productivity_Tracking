@@ -1,0 +1,50 @@
+﻿@model List<ClusterDto>
+@{
+    ViewData["Title"] = "Quản lý cụm";
+    var pagination = ViewData["Pagination"] as PaginationHeaderDto;
+}
+
+<div class="container-sm mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Danh sách cụm</h3>
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addClusterModal">Thêm cụm</button>
+    </div>
+    
+    @await Component.InvokeAsync("LineDropdown")
+    
+    <div class="d-none d-md-block">
+        @await Component.InvokeAsync("ClusterTable", new { clusters = Model })
+    </div>
+    <div class="d-md-none">
+        @await Component.InvokeAsync("ClusterCard", new { clusters = Model })
+    </div>
+
+    @if (pagination != null && pagination.TotalPages > 1)
+    {
+        @await Component.InvokeAsync("Pagination", new { pagination = pagination, controllerName = "Cluster" })
+    }
+
+</div>
+
+@await Component.InvokeAsync("ClusterModal", new { modalDto = new ModalDto { ModalId = "addClusterModal", Action = "Add", PaginationHeader = pagination! }})
+@await Component.InvokeAsync("ClusterModal", new { modalDto = new ModalDto { ModalId = "updateClusterModal", Action = "Edit", PaginationHeader = pagination! }})
+
+<script>
+    var updateClusterModal = document.getElementById('updateClusterModal');
+    updateClusterModal.addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+
+        var id = button.getAttribute('data-cluster-id');
+        var name = button.getAttribute('data-cluster-name');
+        var clusterCode = button.getAttribute('data-cluster-code');
+        var serialNumber = button.getAttribute('data-cluster-serial-number');
+        var description = button.getAttribute('data-cluster-description');
+
+        document.getElementById('editClusterId').value = id;
+        document.getElementById('editClusterName').value = name;
+        document.getElementById('editClusterCode').value = clusterCode;
+        document.getElementById('editClusterSerialNumber').value = serialNumber;
+        document.getElementById('editClusterDescription').value = description;
+    });
+
+</script>

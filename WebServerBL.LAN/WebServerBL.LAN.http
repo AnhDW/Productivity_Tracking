@@ -1,0 +1,6 @@
+@WebServerBL.LAN_HostAddress = http://localhost:5063
+
+GET {{WebServerBL.LAN_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

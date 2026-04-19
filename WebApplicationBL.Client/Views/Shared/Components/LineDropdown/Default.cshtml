@@ -1,0 +1,21 @@
+﻿@using WebApplicationBL.Client.Utility
+@model List<LineDto>
+@{
+    var baseUrl = SD.UrlAPIBase;
+}
+<div class="mb-3 d-flex justify-content-end align-items-center">
+    <label for="filterDropdown" class="form-label me-2 mb-0">Lọc theo chuyền: </label>
+    <select id="filterDropdown" class="form-select w-auto" onchange="applyFilter()">
+        <option value="" style="display: none;">--Chọn chuyền--</option>
+        <option value="0">Tất cả</option>
+        @foreach ( var item in Model) {
+            <option value="@item.Id">@item.Name</option>
+        };
+    </select>
+</div>
+<script>
+    function applyFilter() {
+        const filterValue = $('#filterDropdown').val();
+        window.location.href = `@Url.Action("Index", "Cluster")?line=${filterValue}`;
+    }
+</script>

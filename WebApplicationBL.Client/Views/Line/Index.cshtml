@@ -1,0 +1,57 @@
+﻿@model List<LineDto>
+@{
+    ViewData["Title"] = "Quản lý chuyền";
+    var pagination = ViewData["Pagination"] as PaginationHeaderDto;
+}
+
+<div class="container-sm mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Danh sách chuyền</h3>
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addLineModal">Thêm chuyền</button>
+    </div>
+    <div class="d-none d-md-block">
+        @await Component.InvokeAsync("LineTable", new {lines = Model })
+    </div>
+    <div class="d-md-none">
+        @await Component.InvokeAsync("LineCard", new { lines = Model })
+    </div>
+
+    @if (pagination != null && pagination.TotalPages > 1)
+    {
+        @await Component.InvokeAsync("Pagination", new { pagination = pagination , controllerName = "Line" })
+    }
+    
+</div>
+@await Component.InvokeAsync("LineModal", new { modalDto = new ModalDto{ ModalId = "addLineModal", Action = "Add", PaginationHeader = pagination! }})
+@await Component.InvokeAsync("LineModal", new { modalDto = new ModalDto{ ModalId = "updateLineModal", Action = "Edit", PaginationHeader = pagination!}})
+@await Component.InvokeAsync("ClusterModal", new { modalDto = new ModalDto { ModalId = "addClusterModal", Action = "Add", PaginationHeader = pagination! }})
+
+<script>
+
+    var updateModal = document.getElementById('updateLineModal');
+    updateModal.addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+
+        var id = button.getAttribute('data-id');
+        var name = button.getAttribute('data-name');
+        var serialNumber = button.getAttribute('data-serial-number');
+        var description = button.getAttribute('data-description');
+        var backgroundColor = button.getAttribute('data-background-color');
+        var borderColor = button.getAttribute('data-border-color');
+
+        document.getElementById('editLineId').value = id;
+        document.getElementById('editLineName').value = name;
+        document.getElementById('editLineCode').value = serialNumber;
+        document.getElementById('editLineDescription').value = description;
+        document.getElementById('editLineBackgroundColor').value = backgroundColor;
+        document.getElementById('editLineBorderColor').value = borderColor;
+    });
+    
+    var deleteModal = document.getElementById('deleteLineModal');
+        deleteModal.addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+
+        var id = button.getAttribute('data-id');
+        document.getElementById('deleteLineId').value = id;
+    });
+</script>

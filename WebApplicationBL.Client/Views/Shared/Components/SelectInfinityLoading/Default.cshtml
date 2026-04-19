@@ -1,0 +1,81 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<div class="custom-dropdown">
+    <button id="dropdownButton" class="btn btn-outline-dark">Chọn mục</button>
+    <div id="dropdownList" class="dropdown-list">
+        <!-- Các mục lựa chọn sẽ được thêm vào đây bằng JavaScript -->
+    </div>
+</div>
+
+<script>
+    
+
+    // Giả lập dữ liệu phân trang
+    let page = 1;
+    const pageSize = 10;
+
+    function getData(page) {
+        return new Promise((resolve) => {
+            const data = [];
+            for (let i = 0; i < pageSize; i++) {
+                data.push(`Option ${(page - 1) * pageSize + i + 1}`);
+            }
+            setTimeout(() => resolve(data), 500); // Giả lập độ trễ mạng
+        });
+    }
+    const dropdownButton = document.getElementById("dropdownButton");
+    const dropdownList = document.getElementById("dropdownList");
+
+    let isLoading = false; // Trạng thái tải dữ liệu
+
+    // Hàm tải thêm dữ liệu khi cuộn
+    function loadMoreOptions() {
+        if (isLoading) return;
+        isLoading = true;
+
+        getData(page).then((data) => {
+            data.forEach(option => {
+                const item = document.createElement("div");
+                item.className = "dropdown-item";
+                item.innerText = option;
+                item.addEventListener("click", function () {
+                    dropdownButton.innerText = option;
+                    dropdownList.style.display = "none"; // Đóng danh sách sau khi chọn
+                });
+                dropdownList.appendChild(item);
+            });
+
+            page++; // Tăng số trang cho lần tải kế tiếp
+            isLoading = false;
+        });
+    }
+
+    // Toggle hiển thị dropdown
+    dropdownButton.addEventListener("click", function () {
+        const isDisplayed = dropdownList.style.display === "block";
+        dropdownList.style.display = isDisplayed ? "none" : "block";
+        if (!isDisplayed && dropdownList.childElementCount === 0) {
+            loadMoreOptions(); // Tải trang đầu tiên khi mở
+        }
+    });
+
+    // Lắng nghe sự kiện cuộn
+    dropdownList.addEventListener("scroll", function () {
+        console.log("đã cuộn tới cuối")
+            loadMoreOptions(); // Tải thêm khi cuộn tới cuối
+        if (dropdownList.scrollTop + dropdownList.clientHeight >= dropdownList.scrollHeight) {
+        }
+    });
+
+    // Ẩn dropdown khi click ngoài
+    document.addEventListener("click", function (event) {
+        if (!dropdownButton.contains(event.target) && !dropdownList.contains(event.target)) {
+            dropdownList.style.display = "none";
+        }
+    });
+
+</script>

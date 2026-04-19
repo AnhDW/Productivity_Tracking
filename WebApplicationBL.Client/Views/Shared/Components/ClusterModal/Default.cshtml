@@ -1,0 +1,38 @@
+﻿@model ModalDto
+
+<div class="modal fade" id="@Model.ModalId" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateModalLabel">@(Model.Action=="Edit" ? "Cập nhật":"Thêm cụm")</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form asp-controller="Cluster" asp-action="@Model.Action" id="@Model.Action.ToString().ToLower()ClusterForm">
+                    <input type="text" class="form-control" id="currentPage" name="Page" value="@(Model.Action=="Edit" ? Model.PaginationHeader.CurrentPage : Model.PaginationHeader.TotalPages)" hidden />
+                    <input type="text" class="form-control" id="editClusterId" name="Id" hidden>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Tên cụm</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()ClusterName" name="Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Mã cụm</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()ClusterCode" name="ClusterCode">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Thứ tự</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()ClusterSerialNumber" name="SerialNumber">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleFormControlInput1">Mô tả</label>
+                        <input type="text" class="form-control" id="@Model.Action.ToString().ToLower()ClusterDescription" name="Description">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="btn btn-primary" form="@Model.Action.ToString().ToLower()ClusterForm">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>

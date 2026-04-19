@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+option csharp_namespace = "WebServerBL.GrpcService.Protos";
+
+package OutputBox;
+
+service OutputBox {
+	//create
+	//read single
+	rpc GetOutputDevice (OutputDeviceRequest) returns (OutputDeviceResponse);
+	//read list
+	//update
+	//delete
+
+}
+
+message OutputDeviceRequest {
+  string ip = 1;
+}
+
+message OutputDeviceResponse {
+  bool is_success = 1;
+  int32 result = 2;
+  string message = 3;
+}

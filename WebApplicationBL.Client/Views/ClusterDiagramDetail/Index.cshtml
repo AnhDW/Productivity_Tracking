@@ -1,0 +1,27 @@
+﻿@model List<ClusterDiagramDetailDto>
+@{
+    ViewData["Title"] = "Quản lý chi tiết";
+    var pagination = ViewData["Pagination"] as PaginationHeaderDto;
+}
+
+<div class="container-sm mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Danh sách chi tiết sơ đồ cụm</h3>
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addClusterModal">Thêm chi tiết sơ đồ cụm</button>
+    </div>
+
+    @* @await Component.InvokeAsync("LineDropdown") *@
+
+    <div class="d-none d-md-block">
+        @* @await Component.InvokeAsync("ClusterTable", new { clusters = Model }) *@
+    </div>
+    <div class="d-md-none">
+        @* @await Component.InvokeAsync("ClusterCard", new { clusters = Model }) *@
+    </div>
+
+    @if (pagination != null && pagination.TotalPages > 1)
+    {
+        @await Component.InvokeAsync("Pagination", new { pagination = pagination, controllerName = "ClusterDiagramDetail" })
+    }
+
+</div>

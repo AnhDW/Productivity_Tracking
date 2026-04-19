@@ -1,0 +1,67 @@
+﻿@model List<ClusterDto>
+
+<div class="card-view">
+    @foreach (var item in Model)
+
+    {
+        <div class="card mb-3 position-relative">
+            <div class="card-body">
+                <div class="dropdown position-absolute top-0 end-0 m-2">
+                    <button class="btn btn-link p-0 m-0" type="button" data-bs-toggle="modal" data-bs-target="#optionsClusterModal" onclick="setClusterModalData('@item.Id', '@item.Name', '@item.ClusterCode', '@item.SerialNumber', '@item.Description')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-three-dots-vertical" viewBox="0 0 16 16">
+                            <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
+                        </svg>
+                    </button>
+                </div>
+                <h5 class="card-title">@item.Name</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Mã chuyền: @item.ClusterCode</h6>
+                <h6 class="card-subtitle mb-2 text-muted">Thứ tự: @item.SerialNumber</h6>
+                <p class="card-text">@item.Description</p>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="modal fade" id="optionsClusterModal" tabindex="-1" aria-labelledby="optionsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="optionsModalLabel"><span id="modalClusterName"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Chọn hành động bạn muốn thực hiện:</p>
+                <div class="action-buttons">
+                    <button type="button" id="updateClusterButton" class="btn btn-primary action-btn w-100 mb-2" data-bs-toggle="modal" data-bs-target="#updateClusterModal"
+                            data-cluster-id=""
+                            data-cluster-name=""
+                            data-cluster-code=""
+                            data-cluster-serial-number=""
+                            data-cluster-description="">
+                        Cập nhật
+                    </button>
+                    <button type="button" class="btn btn-danger action-btn w-100 mb-2" data-bs-toggle="modal" data-bs-target="#deleteModal">Xóa</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    function setClusterModalData(itemId, itemName, itemClusterCode, itemSerialNumber, itemDescription) {
+        document.getElementById("modalClusterName").innerText = itemName;
+        console.log(itemId, itemName, itemClusterCode, itemSerialNumber, itemDescription);
+
+        const updateClusterButton = document.getElementById("updateClusterButton");
+        updateClusterButton.setAttribute("data-cluster-id", itemId);
+        updateClusterButton.setAttribute("data-cluster-name", itemName);
+        updateClusterButton.setAttribute("data-cluster-code", itemClusterCode);
+        updateClusterButton.setAttribute("data-cluster-serial-number", itemSerialNumber);
+        updateClusterButton.setAttribute("data-cluster-description", itemDescription);
+    }
+</script>
